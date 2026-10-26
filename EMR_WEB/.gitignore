@@ -1,0 +1,26 @@
+# Virtual environment
+.venv/
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# IDE
+.idea/
+
+# Reports & generated artifacts
+Reports/
+allure-results/
+allure-report/
+
+# Machine-specific cert bundle
+corp-ca-bundle.pem
+
+# Helper scripts (local only)
+_install_browsers.ps1
+
+# Sensitive / local test data — real file stays OUT of git
+TestData/TestData.xlsx
+
+testcases/report.html
