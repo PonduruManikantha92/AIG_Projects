@@ -61,7 +61,7 @@ def executed_list():
 
 @pytest.fixture
 def read_excel():
-    file_path = r"C:\Users\10013887\PycharmProjects\Playwright_OneAig\TestData\TestData.xlsx"
+    file_path = Path(__file__).resolve().parent.parent/"TestData"/"TestData.xlsx"
     df = pd.read_excel(file_path)
     return df
 
