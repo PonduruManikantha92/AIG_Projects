@@ -63,8 +63,15 @@ EMR_WEB/
 ├── run_smoke.py                # entry point: runs the smoke suite + emails the report
 ├── requirements.txt            # Python dependencies
 ├── pytest.ini                  # registers the `smoke` marker
+├── README.md                   # this file
+├── CONCEPTS.md                 # Python / Playwright / pytest concepts used, mapped to files
+├── FLOWCHART.md                # Mermaid flowchart of the end-to-end execution flow
 └── .gitignore
 ```
+
+See also: [CONCEPTS.md](CONCEPTS.md) for a concept-to-file map, and
+[FLOWCHART.md](FLOWCHART.md) for a visual flowchart of the whole run. Keep both updated
+alongside code changes.
 
 ---
 
