@@ -33,14 +33,14 @@ def send_smoke_test_mail(status, passed, failed, execution_steps):
 
         # Email recipients
         mail.To = "manikantha.ponduru@aighospitals.com"
-        mail.CC = "chandrika.ravulapalli@aighospitals.com"
+        mail.CC = "manikantha.ponduru@aighospitals.com"
 
         # Execution details
         current_time = datetime.now().strftime("%d-%m-%Y %H:%M")
         total = passed + failed
 
         mail.Subject = (
-            f"HIS Smoke Execution - {status}"
+            f"EMR Smoke Execution - {status}"
             f" | Passed: {passed}"
             f" | Failed: {failed}"
         )

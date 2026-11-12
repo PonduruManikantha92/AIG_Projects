@@ -4,6 +4,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 from playwright.sync_api import Page
+from Utilities.login_utils import do_login
 
 from Page_Objects.one_aig_page_login import OneAigLoginPage
 
@@ -66,46 +67,15 @@ def read_excel():
     return df
 
 
-@pytest.fixture(scope= 'function')
+
+
+@pytest.fixture(scope='function')
 def login_page(page: Page, executed_list, read_excel):
 
+    # Read doctor's mobile number from Excel (index 1)
     mobile_number = str(read_excel['Phone_number'].dropna().iloc[1])
-    loginPage = OneAigLoginPage(page)
-    loginPage.open_login_page(executed_list)
-    loginPage.enter_phone_number(executed_list, mobile_number)
 
-    request_otp_button_response = (loginPage.click_request_otp_button(executed_list))
-
-    if request_otp_button_response is not None:
-        # request body or payload
-        url_sent_in_request = request_otp_button_response.request.url
-        print(f'Url sent to Backend Request: {url_sent_in_request}')
-        print(f'Request method is: {request_otp_button_response.request.method == "POST"}')
-        data_sent_to_backend = request_otp_button_response.request.post_data_json
-        print(f'Request Data sent to Backend: {data_sent_to_backend}')
-        headers_sent_to_backend = request_otp_button_response.request.all_headers()
-        print(f'Headers sent to Backend: {headers_sent_to_backend}')
-
-        # response body
-        print(f'Response Url is: {request_otp_button_response.url}')
-        print(f'Response Headers are : {request_otp_button_response.all_headers()}')
-        print(f'Response Status is: {request_otp_button_response.status}')
-        print(f'Response Status text is: {request_otp_button_response.status_text}')
-        print(f'Response content type is: {request_otp_button_response.header_value("content-type")}')
-        print(f'Response json value is: {request_otp_button_response.text()}')
-
-
-    loginPage.enter_otp(executed_list)
-
-    submit_button_response = loginPage.click_submit_button(executed_list)
-    if submit_button_response is not None:
-        assert submit_button_response.status == 200
-        assert submit_button_response.request.method == 'GET'
-        headers = submit_button_response.all_headers()
-        print(f'Headers:{headers}')
+    # Reuse the common login function
+    loginPage = do_login(page, executed_list, mobile_number)
 
     return loginPage
-
-
-
-

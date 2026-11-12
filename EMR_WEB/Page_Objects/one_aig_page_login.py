@@ -13,7 +13,7 @@ class OneAigLoginPage:
 
     def open_login_page(self, executed_list):
         try:
-            self.page.goto("https://nuat-oneaig.aighospitals.com/login")
+            self.page.goto("https://preprod-oneaig.aighospitals.com/login")
             expect(self.page).to_have_url(re.compile('oneaig'))
 
             executed_list.append({

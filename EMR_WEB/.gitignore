@@ -24,3 +24,5 @@ _install_browsers.ps1
 TestData/TestData.xlsx
 
 testcases/report.html
+
+~$*
