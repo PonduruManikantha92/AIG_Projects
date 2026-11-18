@@ -28,7 +28,7 @@ def resolve_path(value):
 
 def get_capabilities():
     return {
-        "appium:deviceName": os.getenv("MITR_DEVICE_NAME", "Galaxy A36 5G"),
+        "appium:deviceName": os.getenv("MITR_DEVICE_NAME", "Galaxy F36 5G"),
         "appium:udid": get_required_env("MITR_UDID"),
         "platformName": "Android",
         "appium:platformVersion": os.getenv("MITR_PLATFORM_VERSION", "16"),
@@ -56,6 +56,14 @@ def get_otp():
 
 def get_login_mobile():
     return get_required_env("MITR_LOGIN_MOBILE")
+
+
+def get_registration_mobile():
+    return get_required_env("MITR_REGISTRATION_MOBILE")
+
+
+def get_registration_mpin():
+    return get_required_env("MITR_REGISTRATION_MPIN")
 
 
 def get_mail_to():

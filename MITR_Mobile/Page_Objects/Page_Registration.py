@@ -1,5 +1,5 @@
 import time
-from Utilities.config import get_otp
+from Utilities.config import get_otp, get_registration_mobile, get_registration_mpin
 
 from appium.webdriver.common.appiumby import AppiumBy
 from selenium.webdriver.support import expected_conditions
@@ -25,7 +25,7 @@ class Mitr_Registration:
 
             self.wait.until(expected_conditions.visibility_of_element_located((AppiumBy.XPATH, self.xpath_for_mobile_number)))
             mobile_number_field = self.driver.find_element(AppiumBy.XPATH, self.xpath_for_mobile_number)
-            mobile_number_field.send_keys('8328053266')
+            mobile_number_field.send_keys(get_registration_mobile())
 
             self.wait.until(expected_conditions.visibility_of_element_located((AppiumBy.XPATH, self.xpath_for_get_otp_button)))
             get_otp_button = self.driver.find_element(AppiumBy.XPATH, self.xpath_for_get_otp_button)
@@ -74,7 +74,7 @@ class Mitr_Registration:
 
     def Enter_MPIN_and_confirm_PIN(self, executed_list):
         try:
-            mpin = '11111111'
+            mpin = get_registration_mpin()
             for i, digit in enumerate(mpin, start = 0):
                 xpath_for_mpin_rows = f'new UiSelector().resourceId("text-input-outline").instance({i})'
                 mpin_box = self.driver.find_element(AppiumBy.ANDROID_UIAUTOMATOR, xpath_for_mpin_rows)

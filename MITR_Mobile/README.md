@@ -67,6 +67,8 @@ variable only when the value is used, so `pytest --collect-only` works without a
 | `MITR_MPIN` | required | MPIN entered during login |
 | `MITR_OTP` | required | OTP entered during login |
 | `MITR_LOGIN_MOBILE` | required | Mobile number as shown in the app (also used as a UI locator) |
+| `MITR_REGISTRATION_MOBILE` | required | Mobile number entered on the registration screen |
+| `MITR_REGISTRATION_MPIN` | required | 8-digit MPIN set during registration |
 | `MAIL_TO` | empty | Report recipients; mail is skipped if empty |
 | `MAIL_CC` | empty | CC recipients |
 | `MITR_LOG_DIR` | `Logs` | Log directory (relative to project root) |

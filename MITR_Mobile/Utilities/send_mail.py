@@ -6,6 +6,7 @@ import os
 import time
 import html
 from Utilities.config import REPORT_DIR, get_mail_to, get_mail_cc
+from Utilities.customLogger import LogGen
 
 
 def send_smoke_test_mail(status, passed, failed, execution_steps):
@@ -13,7 +14,7 @@ def send_smoke_test_mail(status, passed, failed, execution_steps):
 
     mail_to = get_mail_to()
     if not mail_to:
-        print("MAIL_TO is not set; skipping smoke test mail.")
+        LogGen.loggen().info("MAIL_TO is not set; skipping smoke test mail.")
         return
 
     pythoncom.CoInitialize()
