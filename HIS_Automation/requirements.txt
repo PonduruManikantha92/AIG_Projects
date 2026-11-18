@@ -1,0 +1,8 @@
+selenium
+pytest
+pytest-html
+pandas
+openpyxl
+pyodbc
+pywin32
+python-dotenv

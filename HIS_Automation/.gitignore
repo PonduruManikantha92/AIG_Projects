@@ -1,0 +1,39 @@
+# Secrets / local config
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+venv/
+.venv/
+
+# IDE
+.idea/
+HIS_UAT/.idea/
+
+# Test outputs
+Logs/
+*.log
+Reports/
+report.html
+report.htmlcls
+smoke_report.html
+assets/
+Screenshots/
+Screenshotsselect_facility
+TestData/Output_One.xlsx
+
+# Qodana
+.qodana/
+qodana-results/
+qodana.sarif.json
+
+# OS / Office junk
+Thumbs.db
+.DS_Store
+desktop.ini
+~$*.xlsx
+
+# Agent workspace
+.agents/
