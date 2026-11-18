@@ -3,6 +3,6 @@ selenium==4.36.0
 pytest==8.4.2
 pandas==2.2.3
 pytest-html==4.1.1
-pywin32
-openpyxl
-python-dotenv
+pywin32==312
+openpyxl==3.1.5
+python-dotenv==1.2.4
